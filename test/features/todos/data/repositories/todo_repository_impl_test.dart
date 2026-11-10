@@ -84,12 +84,11 @@ void main() {
       final callback = invocation.positionalArguments[0] as Function;
       await callback();
     });
-    when(() => mockIsar.writeTxn<dynamic>(any())).thenAnswer((
-      invocation,
-    ) async {
-      final callback = invocation.positionalArguments[0] as Function;
-      return await callback();
-    });
+    when(() => mockIsar.writeTxn<dynamic>(any()))
+        .thenAnswer((invocation) async {
+          final callback = invocation.positionalArguments[0] as Function;
+          return await callback();
+        });
 
     repository = TodoRepositoryImpl(mockIsar);
   });
@@ -116,9 +115,8 @@ void main() {
     });
 
     test('returns failure when IsarError is thrown during add', () async {
-      when(
-        () => mockInnerCollection.put(any()),
-      ).thenThrow(IsarError('write error'));
+      when(() => mockInnerCollection.put(any()))
+          .thenThrow(IsarError('write error'));
 
       final result = await repository.add(title: 'Task');
 
@@ -128,9 +126,8 @@ void main() {
     });
 
     test('returns failure when unexpected error occurs during add', () async {
-      when(
-        () => mockInnerCollection.put(any()),
-      ).thenThrow(Exception('unexpected'));
+      when(() => mockInnerCollection.put(any()))
+          .thenThrow(Exception('unexpected'));
 
       final result = await repository.add(title: 'Task');
 
@@ -178,9 +175,8 @@ void main() {
     });
 
     test('returns DatabaseFailure when IsarError is thrown', () async {
-      when(
-        () => mockInnerCollection.get(1),
-      ).thenThrow(IsarError('read failure'));
+      when(() => mockInnerCollection.get(1))
+          .thenThrow(IsarError('read failure'));
 
       final result = await repository.toggleCompleted(id: 1);
 
@@ -203,9 +199,8 @@ void main() {
     test(
       'returns DatabaseFailure when IsarError is thrown during delete',
       () async {
-        when(
-          () => mockInnerCollection.delete(1),
-        ).thenThrow(IsarError('delete lock'));
+        when(() => mockInnerCollection.delete(1))
+            .thenThrow(IsarError('delete lock'));
 
         final result = await repository.delete(id: 1);
 
@@ -245,9 +240,8 @@ void main() {
     });
 
     test('returns DatabaseFailure when restore fails', () async {
-      when(
-        () => mockInnerCollection.put(any()),
-      ).thenThrow(IsarError('restore error'));
+      when(() => mockInnerCollection.put(any()))
+          .thenThrow(IsarError('restore error'));
 
       final result = await repository.restore(tTodo);
 
@@ -264,9 +258,8 @@ void main() {
         ..isCompleted = false
         ..createdAt = DateTime(2026);
 
-      when(
-        () => mockInnerCollection.watchObject(1, fireImmediately: true),
-      ).thenAnswer((_) => Stream.value(model));
+      when(() => mockInnerCollection.watchObject(1, fireImmediately: true))
+          .thenAnswer((_) => Stream.value(model));
 
       final stream = repository.watchById(1);
       final emitted = await stream.first;
@@ -277,9 +270,8 @@ void main() {
     });
 
     test('streams null when todo not found', () async {
-      when(
-        () => mockInnerCollection.watchObject(2, fireImmediately: true),
-      ).thenAnswer((_) => Stream.value(null));
+      when(() => mockInnerCollection.watchObject(2, fireImmediately: true))
+          .thenAnswer((_) => Stream.value(null));
 
       final stream = repository.watchById(2);
       final emitted = await stream.first;
@@ -311,9 +303,8 @@ void main() {
         ..isCompleted = false
         ..createdAt = DateTime(2026);
 
-      when(
-        () => mockQuery.watch(fireImmediately: true),
-      ).thenAnswer((_) => Stream.value([model]));
+      when(() => mockQuery.watch(fireImmediately: true))
+          .thenAnswer((_) => Stream.value([model]));
 
       final stream = repository.watchAll();
       final emitted = await stream.first;

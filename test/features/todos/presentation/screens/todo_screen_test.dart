@@ -46,9 +46,8 @@ void main() {
   setUp(() {
     mockTodoBloc = MockTodoBloc();
     mockSettingsBloc = MockSettingsBloc();
-    when(
-      () => mockSettingsBloc.state,
-    ).thenReturn(SettingsLoadSuccess(UserPreferences.defaults()));
+    when(() => mockSettingsBloc.state)
+        .thenReturn(SettingsLoadSuccess(UserPreferences.defaults()));
   });
 
   Widget buildSubject() {
@@ -107,9 +106,8 @@ void main() {
     testWidgets(
       'renders "No todos yet" when state is TodoLoadSuccess and empty',
       (tester) async {
-        when(
-          () => mockTodoBloc.state,
-        ).thenReturn(const TodoLoadSuccess(todos: []));
+        when(() => mockTodoBloc.state)
+            .thenReturn(const TodoLoadSuccess(todos: []));
 
         await tester.pumpWidget(buildSubject());
 
@@ -137,9 +135,8 @@ void main() {
     testWidgets(
       'renders Error message and Retry button when state is TodoLoadFailure',
       (tester) async {
-        when(
-          () => mockTodoBloc.state,
-        ).thenReturn(const TodoLoadFailure(DatabaseFailure('Test error')));
+        when(() => mockTodoBloc.state)
+            .thenReturn(const TodoLoadFailure(DatabaseFailure('Test error')));
 
         await tester.pumpWidget(buildSubject());
 
@@ -154,9 +151,8 @@ void main() {
     );
 
     testWidgets('adds WatchTodos event when Retry is tapped', (tester) async {
-      when(
-        () => mockTodoBloc.state,
-      ).thenReturn(const TodoLoadFailure(DatabaseFailure('Test error')));
+      when(() => mockTodoBloc.state)
+          .thenReturn(const TodoLoadFailure(DatabaseFailure('Test error')));
 
       await tester.pumpWidget(buildSubject());
 
@@ -263,9 +259,8 @@ void main() {
     });
 
     testWidgets('adds TodoAdded event when FAB is used', (tester) async {
-      when(
-        () => mockTodoBloc.state,
-      ).thenReturn(const TodoLoadSuccess(todos: []));
+      when(() => mockTodoBloc.state)
+          .thenReturn(const TodoLoadSuccess(todos: []));
 
       await tester.pumpWidget(buildSubject());
 
@@ -291,9 +286,8 @@ void main() {
     testWidgets('navigates to SettingsScreen when Settings icon is tapped', (
       tester,
     ) async {
-      when(
-        () => mockTodoBloc.state,
-      ).thenReturn(const TodoLoadSuccess(todos: []));
+      when(() => mockTodoBloc.state)
+          .thenReturn(const TodoLoadSuccess(todos: []));
 
       await tester.pumpWidget(buildSubject());
 

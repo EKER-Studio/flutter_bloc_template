@@ -25,9 +25,8 @@ class TodoDetailScreen extends StatelessWidget {
           current is TodoLoadSuccess &&
           !current.todos.any((t) => t.id == todoId),
       listener: (context, state) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.todoDeletedNotice)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.todoDeletedNotice)));
         Navigator.of(context).pop();
       },
       child: BlocBuilder<TodoBloc, TodoState>(

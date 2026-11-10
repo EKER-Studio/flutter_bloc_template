@@ -19,9 +19,8 @@ void main() {
     const tId = 10;
 
     test('forwards toggle call to repository and returns success', () async {
-      when(
-        () => mockRepository.toggleCompleted(id: any(named: 'id')),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepository.toggleCompleted(id: any(named: 'id')))
+          .thenAnswer((_) async => (true, null));
 
       final result = await useCase(id: tId);
 
@@ -34,9 +33,8 @@ void main() {
       'forwards toggle call to repository and returns failure on error',
       () async {
         const failure = NotFoundFailure('Todo not found');
-        when(
-          () => mockRepository.toggleCompleted(id: any(named: 'id')),
-        ).thenAnswer((_) async => (false, failure));
+        when(() => mockRepository.toggleCompleted(id: any(named: 'id')))
+            .thenAnswer((_) async => (false, failure));
 
         final result = await useCase(id: tId);
 

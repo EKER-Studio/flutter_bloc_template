@@ -29,9 +29,8 @@ void main() {
 
   group('RestoreTodoUseCase', () {
     test('forwards restore call to repository and returns success', () async {
-      when(
-        () => mockRepository.restore(any()),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepository.restore(any()))
+          .thenAnswer((_) async => (true, null));
 
       final result = await useCase(tTodo);
 
@@ -44,9 +43,8 @@ void main() {
       'forwards restore call to repository and returns failure on error',
       () async {
         const failure = DatabaseFailure('failed to restore');
-        when(
-          () => mockRepository.restore(any()),
-        ).thenAnswer((_) async => (false, failure));
+        when(() => mockRepository.restore(any()))
+            .thenAnswer((_) async => (false, failure));
 
         final result = await useCase(tTodo);
 

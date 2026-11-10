@@ -20,9 +20,8 @@ void main() {
   group('WatchUserPreferencesUseCase', () {
     test('returns user preferences stream from repository', () {
       final preferences = UserPreferences.defaults();
-      when(
-        () => mockRepository.watch(),
-      ).thenAnswer((_) => Stream.value(preferences));
+      when(() => mockRepository.watch())
+          .thenAnswer((_) => Stream.value(preferences));
 
       expect(useCase(), emitsInOrder([preferences, emitsDone]));
       verify(() => mockRepository.watch()).called(1);
@@ -30,9 +29,8 @@ void main() {
 
     test('forwards errors emitted by the repository stream', () {
       const failure = DatabaseFailure('stream failure');
-      when(
-        () => mockRepository.watch(),
-      ).thenAnswer((_) => Stream.error(failure));
+      when(() => mockRepository.watch())
+          .thenAnswer((_) => Stream.error(failure));
 
       expect(useCase(), emitsError(failure));
       verify(() => mockRepository.watch()).called(1);

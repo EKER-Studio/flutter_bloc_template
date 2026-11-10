@@ -19,9 +19,8 @@ void main() {
     const tTitle = 'Buy groceries';
 
     test('forwards add call to repository and returns success', () async {
-      when(
-        () => mockRepository.add(title: any(named: 'title')),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepository.add(title: any(named: 'title')))
+          .thenAnswer((_) async => (true, null));
 
       final result = await useCase(title: tTitle);
 
@@ -34,9 +33,8 @@ void main() {
       'forwards add call to repository and returns failure on error',
       () async {
         const failure = DatabaseFailure('failed to add todo');
-        when(
-          () => mockRepository.add(title: any(named: 'title')),
-        ).thenAnswer((_) async => (false, failure));
+        when(() => mockRepository.add(title: any(named: 'title')))
+            .thenAnswer((_) async => (false, failure));
 
         final result = await useCase(title: tTitle);
 

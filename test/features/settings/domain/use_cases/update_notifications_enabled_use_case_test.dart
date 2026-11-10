@@ -18,9 +18,8 @@ void main() {
 
   group('UpdateNotificationsEnabledUseCase', () {
     test('forwards update call to repository and returns success', () async {
-      when(
-        () => mockRepository.updateNotificationsEnabled(any()),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepository.updateNotificationsEnabled(any()))
+          .thenAnswer((_) async => (true, null));
 
       final result = await useCase(false);
 
@@ -33,9 +32,8 @@ void main() {
       'forwards update call to repository and returns failure on error',
       () async {
         const failure = DatabaseFailure('failed to update');
-        when(
-          () => mockRepository.updateNotificationsEnabled(any()),
-        ).thenAnswer((_) async => (false, failure));
+        when(() => mockRepository.updateNotificationsEnabled(any()))
+            .thenAnswer((_) async => (false, failure));
 
         final result = await useCase(true);
 

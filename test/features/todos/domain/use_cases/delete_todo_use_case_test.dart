@@ -19,9 +19,8 @@ void main() {
     const tId = 42;
 
     test('forwards delete call to repository and returns success', () async {
-      when(
-        () => mockRepository.delete(id: any(named: 'id')),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepository.delete(id: any(named: 'id')))
+          .thenAnswer((_) async => (true, null));
 
       final result = await useCase(id: tId);
 
@@ -34,9 +33,8 @@ void main() {
       'forwards delete call to repository and returns failure on error',
       () async {
         const failure = NotFoundFailure('Todo not found');
-        when(
-          () => mockRepository.delete(id: any(named: 'id')),
-        ).thenAnswer((_) async => (false, failure));
+        when(() => mockRepository.delete(id: any(named: 'id')))
+            .thenAnswer((_) async => (false, failure));
 
         final result = await useCase(id: tId);
 

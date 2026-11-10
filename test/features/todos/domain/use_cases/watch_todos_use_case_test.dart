@@ -27,9 +27,8 @@ void main() {
 
   group('WatchTodosUseCase', () {
     test('returns todos stream from repository', () {
-      when(
-        () => mockRepository.watchAll(),
-      ).thenAnswer((_) => Stream.value(tTodos));
+      when(() => mockRepository.watchAll())
+          .thenAnswer((_) => Stream.value(tTodos));
 
       expect(useCase(), emitsInOrder([tTodos, emitsDone]));
       verify(() => mockRepository.watchAll()).called(1);
@@ -37,9 +36,8 @@ void main() {
 
     test('forwards errors emitted by the repository stream', () {
       const failure = DatabaseFailure('watch error');
-      when(
-        () => mockRepository.watchAll(),
-      ).thenAnswer((_) => Stream.error(failure));
+      when(() => mockRepository.watchAll())
+          .thenAnswer((_) => Stream.error(failure));
 
       expect(useCase(), emitsError(failure));
       verify(() => mockRepository.watchAll()).called(1);

@@ -30,8 +30,7 @@ class DatabaseHelper {
       await AppCrashReporter.recordError(
         e,
         stack,
-        reason:
-            '[DatabaseModule] Failed to open Isar database, backing up and retrying',
+        reason: '[DatabaseModule] Failed to open Isar database, backing up and retrying',
         fatal: false,
       );
 

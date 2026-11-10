@@ -24,20 +24,18 @@ void main() {
     mockIsar = MockIsar();
     mockCollection = MockUserPreferencesCollection();
 
-    when(
-      () => mockIsar.collection<UserPreferencesModel>(),
-    ).thenReturn(mockCollection);
+    when(() => mockIsar.collection<UserPreferencesModel>())
+        .thenReturn(mockCollection);
 
     when(() => mockIsar.writeTxn<void>(any())).thenAnswer((invocation) async {
       final callback = invocation.positionalArguments[0] as Function;
       await callback();
     });
-    when(() => mockIsar.writeTxn<dynamic>(any())).thenAnswer((
-      invocation,
-    ) async {
-      final callback = invocation.positionalArguments[0] as Function;
-      return await callback();
-    });
+    when(() => mockIsar.writeTxn<dynamic>(any()))
+        .thenAnswer((invocation) async {
+          final callback = invocation.positionalArguments[0] as Function;
+          return await callback();
+        });
 
     repository = UserPreferencesRepositoryImpl(mockIsar);
   });
@@ -48,9 +46,8 @@ void main() {
         ..themeMode = 'dark'
         ..isNotificationsEnabled = false;
 
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => model);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => model);
 
       final result = await repository.get();
 
@@ -59,9 +56,8 @@ void main() {
     });
 
     test('returns default entity when no model exists in database', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => null);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => null);
 
       final result = await repository.get();
 
@@ -69,9 +65,8 @@ void main() {
     });
 
     test('throws DatabaseFailure when database query fails', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenThrow(Exception('read error'));
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenThrow(Exception('read error'));
 
       expect(() => repository.get(), throwsA(isA<DatabaseFailure>()));
     });
@@ -83,9 +78,8 @@ void main() {
         ..themeMode = 'system'
         ..isNotificationsEnabled = true;
 
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => existing);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => existing);
       when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
       final result = await repository.updateThemeMode(UserThemeMode.dark);
@@ -106,12 +100,10 @@ void main() {
     });
 
     test('returns failure when IsarError is thrown', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => null);
-      when(
-        () => mockCollection.put(any()),
-      ).thenThrow(IsarError('disk failure'));
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => null);
+      when(() => mockCollection.put(any()))
+          .thenThrow(IsarError('disk failure'));
 
       final result = await repository.updateThemeMode(UserThemeMode.light);
 
@@ -121,9 +113,8 @@ void main() {
     });
 
     test('returns failure on unexpected error', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenThrow(Exception('corrupt'));
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenThrow(Exception('corrupt'));
 
       final result = await repository.updateThemeMode(UserThemeMode.light);
 
@@ -141,9 +132,8 @@ void main() {
           ..themeMode = 'system'
           ..isNotificationsEnabled = true;
 
-        when(
-          () => mockCollection.get(userPreferencesSingletonId),
-        ).thenAnswer((_) async => existing);
+        when(() => mockCollection.get(userPreferencesSingletonId))
+            .thenAnswer((_) async => existing);
         when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
         final result = await repository.updateNotificationsEnabled(false);
@@ -165,9 +155,8 @@ void main() {
     );
 
     test('returns failure when IsarError is thrown', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenThrow(IsarError('transaction aborted'));
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenThrow(IsarError('transaction aborted'));
 
       final result = await repository.updateNotificationsEnabled(true);
 
