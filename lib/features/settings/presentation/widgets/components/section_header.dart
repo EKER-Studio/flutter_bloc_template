@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that renders an accessible section header label above settings groups.
 class SectionHeader extends StatelessWidget {

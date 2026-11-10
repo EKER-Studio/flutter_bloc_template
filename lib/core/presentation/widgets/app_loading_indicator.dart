@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable centered loading indicator widget.
 class AppLoadingIndicator extends StatelessWidget {

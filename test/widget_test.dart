@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_event.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_event.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/screens/todo_screen.dart';
-import 'package:flutter_bloc_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_bloc_boilerplate/l10n/localizations.dart';
 
 import 'helpers/fake_todo_repository.dart';
 import 'helpers/fake_user_preferences_repository.dart';
@@ -32,7 +32,7 @@ void main() {
           ),
         ],
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: TodoScreen(),
         ),
@@ -54,7 +54,7 @@ void main() {
           generatedTitle = AppLocalizations.of(context).appTitle;
           return generatedTitle;
         },
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const SizedBox.shrink(),
       ),
@@ -69,7 +69,7 @@ void main() {
           generatedTitle = AppLocalizations.of(context).appTitle;
           return generatedTitle;
         },
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const SizedBox.shrink(),
       ),

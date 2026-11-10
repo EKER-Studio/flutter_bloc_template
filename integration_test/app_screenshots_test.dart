@@ -1,7 +1,6 @@
 @Tags(['screenshot'])
 library;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_e
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/screens/todo_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../test/helpers/fake_todo_repository.dart';
 import '../test/helpers/fake_user_preferences_repository.dart';

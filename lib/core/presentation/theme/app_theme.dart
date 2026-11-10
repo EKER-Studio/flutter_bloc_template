@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A centralized configuration class for Material 3 theme definitions for Balance (Serene Metric design system).
 abstract final class AppTheme {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable empty state widget with icon, title, and optional description.
 class AppEmptyView extends StatelessWidget {

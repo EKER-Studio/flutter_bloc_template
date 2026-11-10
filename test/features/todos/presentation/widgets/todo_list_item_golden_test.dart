@@ -3,11 +3,11 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/domain/entities/todo.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/widgets/todo_list_item.dart';
-import 'package:flutter_bloc_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_bloc_boilerplate/l10n/localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final frozenDate = DateTime(2025, 1, 1, 10, 0);
@@ -29,7 +29,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: TodoListItem(todo: todo, onToggle: () {}, onDelete: () {}),
@@ -59,7 +59,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: TodoListItem(todo: todo, onToggle: () {}, onDelete: () {}),

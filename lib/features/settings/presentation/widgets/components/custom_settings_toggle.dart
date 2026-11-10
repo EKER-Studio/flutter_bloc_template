@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that represents an accessible settings list tile with an adaptive switch.
 class CustomSettingsToggle extends StatefulWidget {

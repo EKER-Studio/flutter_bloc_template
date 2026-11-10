@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/presentation/bloc/app_theme_bloc.dart';
 import 'core/presentation/bloc/app_theme_event.dart';
@@ -12,7 +12,7 @@ import 'features/settings/presentation/bloc/settings_bloc.dart';
 import 'features/settings/presentation/bloc/settings_event.dart';
 import 'features/todos/presentation/bloc/todo_bloc.dart';
 import 'features/todos/presentation/bloc/todo_event.dart';
-import 'l10n/app_localizations.dart';
+import 'l10n/localizations.dart';
 
 /// Root widget that configures BLoCs, applies theme preferences, and hosts the
 /// router configuration.
@@ -50,7 +50,7 @@ class _AppView extends StatelessWidget {
         return MaterialApp.router(
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           routerConfig: appRouter,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,

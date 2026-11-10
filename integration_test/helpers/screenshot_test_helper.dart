@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:flutter_bloc_boilerplate/core/presentation/theme/app_theme.dart';
-import 'package:flutter_bloc_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_bloc_boilerplate/l10n/localizations.dart';
 
 /// Mock hydrated storage used for hermetic screenshot tests.
 class MockHydratedStorage extends Mock implements HydratedStorage {}
@@ -63,7 +63,7 @@ Widget buildScreenshotAppWrapper({
     debugShowCheckedModeBanner: false,
     locale: locale,
     supportedLocales: AppLocalizations.supportedLocales,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: appLocalizationsDelegates,
     theme: AppTheme.lightTheme,
     darkTheme: AppTheme.darkTheme,
     themeMode: isDark ? ThemeMode.dark : ThemeMode.light,

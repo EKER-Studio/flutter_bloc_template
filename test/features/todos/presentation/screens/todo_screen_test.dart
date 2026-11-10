@@ -1,22 +1,22 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:flutter_bloc_boilerplate/core/errors/failure.dart';
-import 'package:flutter_bloc_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_event.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_state.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/screens/settings_screen.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/domain/entities/todo.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_event.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/bloc/todo_state.dart';
 import 'package:flutter_bloc_boilerplate/features/todos/presentation/screens/todo_screen.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_event.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_state.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/presentation/screens/settings_screen.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
+import 'package:flutter_bloc_boilerplate/l10n/localizations.dart';
 
 class MockTodoBloc extends MockBloc<TodoEvent, TodoState> implements TodoBloc {}
 
@@ -74,7 +74,7 @@ void main() {
       ],
       child: MaterialApp.router(
         routerConfig: router,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),
     );

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc_boilerplate/core/presentation/screens/app_initialization_error_screen.dart';
-import 'package:flutter_bloc_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_bloc_boilerplate/l10n/localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('AppInitializationErrorContent', () {
@@ -12,7 +12,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: AppInitializationErrorContent(
             error: Exception('Failed to open database'),
@@ -39,7 +39,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('pl'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: AppInitializationErrorContent(
             error: Exception('Błąd bazy'),

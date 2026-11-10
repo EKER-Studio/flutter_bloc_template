@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../l10n/app_localizations.dart';
+import '../../../l10n/localizations.dart';
 
 /// Fallback error content displayed when app bootstrapping or initialization fails.
 class AppInitializationErrorContent extends StatelessWidget {
@@ -106,7 +106,7 @@ class AppInitializationErrorScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: AppInitializationErrorContent(error: error, onRetry: onRetry),
     );
