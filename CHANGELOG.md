@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-16
+
+### Release v1.5.0 — Flutter 3.50 Alignment, Architecture Gates & Core Resilience
+
+Milestone release aligning the template with Flutter 3.50.0 / Dart 3.14.0, migrating to `material_ui` and `cupertino_ui`, adding automated architecture boundary and coverage gates, centralizing named routing, and hardening persistence, cryptography, and core utilities.
+
+Compare: [`v1.4.0...v1.5.0`](https://github.com/EKER-Studio/flutter_bloc_template/compare/v1.4.0...v1.5.0)
+
+#### 🚀 Highlights & Features
+
+* **Toolchain, Dependencies & Analyzer:**
+  * Bumped Flutter to `3.50.0`, Dart SDK constraint to `^3.14.0`, Gradle to `9.5.0`, AGP to `9.3.1`, and Kotlin to `2.4.20`.
+  * Updated core packages (`flutter_bloc: ^9.1.2`, `bloc_concurrency: ^0.3.1`, `isar_community: 3.4.1`, `isar_community_flutter_libs` / `isar_community_generator: ^3.4.1`, `package_info_plus: ^10.2.1`) and added `material_ui: ^1.11.1` and `cupertino_ui: ^1.1.7`.
+  * Migrated `package:flutter/material.dart` imports to `package:material_ui/material_ui.dart` and wired Material/Cupertino localization delegates through centralized `appLocalizationsDelegates` (`lib/l10n/localizations.dart`) with `nullable-getter: false` in `l10n.yaml`.
+  * Promoted `dead_code` to `error`, enabled `unawaited_futures` and `close_sinks`, and fixed the resulting async/lifecycle findings.
+
+* **Declarative Routing & Localization:**
+  * Added `AppRoute` enum (`lib/core/router/app_routes.dart`) as the single source of truth for route paths and names, including nested `/todos/:id`, `/settings`, `/settings/licenses`, and `/settings/privacy-policy` routes.
+  * Refactored `lib/core/router/app_router.dart` around a testable `createAppRouter()` factory and shared `appRouter`, with `debugLogDiagnostics: kDebugMode` and a localized `pageNotFound` error screen.
+  * Updated screens/widgets to navigate via named routes and added `pageNotFound` translations in English and Polish.
+
+* **Architecture Gates, Coverage & CI Hardening:**
+  * Added `scripts/check_boundaries.sh` enforcing Clean Architecture layer isolation, feature presentation isolation, the core→feature composition-root allowlist (`database_module.dart`, `app_router.dart`), and semantic color-token-only UI code.
+  * Added `scripts/coverage.sh` to filter generated `*.g.dart` and `app_localizations*.dart` files from LCOV, enforce a configurable `COVERAGE_MIN` (default `85%`), and emit a GitHub Step Summary.
+  * Updated `scripts/before_push.sh` with `dart format --set-exit-if-changed`, boundary checks, coverage gate, macOS golden-test stage, and debug APK verification; added `scripts/install_git_hooks.sh`.
+  * Hardened `.github/workflows/ci.yml` with read-only permissions, concurrency cancellation, boundary check, and coverage summary; added weekly Dependabot updates for pub, GitHub Actions, and Gradle (`.github/dependabot.yml`).
+  * Relocated `AppThemeBloc`, `AppThemeEvent`, and `AppThemeState` from `lib/core/presentation/bloc/` to `lib/features/settings/presentation/bloc/` to respect feature boundaries and regenerated DI bindings.
+
+* **Core Resilience & Security:**
+  * Upgraded `FieldCipher` with HKDF-SHA256 key separation (distinct encryption and MAC keys) while keeping Encrypt-then-MAC with constant-time verification.
+  * Added `redactPaths` to `AppCrashReporter` to scrub Unix, home-directory, `file://`, and Windows paths from on-device crash logs.
+  * Added `CancellationToken` / `OperationCancelledException` and `PlatformDetector` / `NativePlatformDetector` utilities.
+  * Added `test/core/database/isar_schema_evolution_test.dart` freezing Isar collection and property IDs/types to catch accidental renames or removals.
+
+* **Theme, Layout & Test Coverage:**
+  * Refined `AppTheme` button `minimumSize` (`Size(64, 48)`), added brightness-aware `AppBarTheme`, and expanded `AppLayoutTokens` (`space4`–`space32`, `fabClearance`, `wideSingleColumnContentMaxWidth`, `filterRailWidth`).
+  * Expanded UI test coverage with tests for theme tokens, snackbars, theme selection dialog, Todo detail screen (`test/helpers/pump_app.dart` helper), router behavior, core utilities, licenses/privacy screens, and Isar schema identity.
+  * Filtered line coverage reached `88.15%` (`1272/1443`), clearing the `85%` gate.
+
+* **Agent Tooling & Documentation:**
+  * Vendored official Flutter agent skills under `.agents/skills/`, added the BSD-3-Clause license, replaced legacy prompt files with skills, and documented the agent configuration layout.
+  * Updated `README.md`, `AGENTS.md`, and `agents_project.md` for v1.5.0 (boundary/coverage commands, theme tokens, routing, schema guard, and verification pipeline).
+
 ## [1.4.0] - 2026-09-30
 
 ### Release v1.4.0 — Android 15 Alignment, Store Rating & Modular DX Tooling
