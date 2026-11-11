@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,7 +36,7 @@ void main() {
     expect(find.text('Notifications'), findsOneWidget);
     expect(find.text('Rate App'), findsOneWidget);
 
-    bloc.close();
+    unawaited(bloc.close());
   });
 
   testWidgets('Settings screen renders in Polish locale', (tester) async {
@@ -62,6 +64,6 @@ void main() {
     expect(find.text('Oceń aplikację'), findsOneWidget);
     expect(find.text('Powiadomienia'), findsOneWidget);
 
-    bloc.close();
+    unawaited(bloc.close());
   });
 }

@@ -105,9 +105,10 @@ class _WatchErroringTodoRepository implements TodoRepository {
       controller.add,
       onError: controller.addError,
     );
-    controller.onCancel = () {
-      innerSub.cancel();
-      errorSub.cancel();
+    controller.onCancel = () async {
+      await innerSub.cancel();
+      await errorSub.cancel();
+      await controller.close();
     };
     return controller.stream;
   }
