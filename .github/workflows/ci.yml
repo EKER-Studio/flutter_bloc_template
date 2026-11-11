@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [develop]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verification:
     runs-on: ubuntu-latest
@@ -78,32 +85,18 @@ jobs:
       - name: Static analysis
         run: flutter analyze
 
+      - name: Check architecture boundaries
+        run: bash scripts/check_boundaries.sh
+
       - name: Run unit and widget tests
         run: flutter test --coverage --exclude-tags "golden,screenshot"
 
       - name: Build Android Debug APK
         run: flutter build apk --debug
 
-      - name: Generate Coverage Job Summary
+      - name: Check coverage threshold & generate summary
         if: always()
-        run: |
-          if [ -f "coverage/lcov.info" ]; then
-            sed -i.bak '/SF:.*\.g\.dart/,/end_of_record/d' coverage/lcov.info
-            sed -i.bak '/SF:.*app_localizations.*\.dart/,/end_of_record/d' coverage/lcov.info
-            rm -f coverage/lcov.info.bak
-
-            TOTAL_LF=$(grep '^LF:' coverage/lcov.info | awk -F: '{s+=$2} END {print s}')
-            TOTAL_LH=$(grep '^LH:' coverage/lcov.info | awk -F: '{s+=$2} END {print s}')
-
-            if [ -n "$TOTAL_LF" ] && [ "$TOTAL_LF" -gt 0 ]; then
-              PCT=$(awk "BEGIN {printf \"%.2f\", ($TOTAL_LH / $TOTAL_LF) * 100}")
-              echo "### 📊 Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
-              echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
-              echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
-              echo "| **Line Coverage** | \`$PCT%\` |" >> $GITHUB_STEP_SUMMARY
-              echo "| **Lines Hit / Total** | \`$TOTAL_LH\` / \`$TOTAL_LF\` |" >> $GITHUB_STEP_SUMMARY
-            fi
-          fi
+        run: bash scripts/coverage.sh --no-run
 
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4

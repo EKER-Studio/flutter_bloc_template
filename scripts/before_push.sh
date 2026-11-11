@@ -71,11 +71,7 @@ FORMAT_DIRS=("lib" "test")
 [ -d "integration_test" ] && FORMAT_DIRS+=("integration_test")
 [ -d "test_driver" ] && FORMAT_DIRS+=("test_driver")
 
-dart format "${FORMAT_DIRS[@]}"
-if ! git diff --quiet "${FORMAT_DIRS[@]}"; then
-    log_error "Unstaged formatting changes detected after 'dart format'. Stage and commit them before pushing."
-    exit 1
-fi
+dart format --set-exit-if-changed "${FORMAT_DIRS[@]}"
 log_success "Codebase formatting aligns with style specifications."
 
 # ------------------------------------------------------------------------------
@@ -86,14 +82,31 @@ flutter analyze
 log_success "Static analysis passed with zero warnings or errors."
 
 # ------------------------------------------------------------------------------
-log_step "6" "Running complete unit and widget test suites..."
+log_step "6" "Checking architecture layer boundaries..."
 # ------------------------------------------------------------------------------
-# Executes all automated tests inside the /test directory
-flutter test --exclude-tags "golden,screenshot"
-log_success "All automated unit and widget tests completed successfully."
+bash scripts/check_boundaries.sh
+log_success "Architecture boundaries are clean."
 
 # ------------------------------------------------------------------------------
-log_step "7" "Checking Android build integrity (Debug APK)..."
+log_step "7" "Running tests and enforcing the coverage threshold..."
+# ------------------------------------------------------------------------------
+# Executes all automated tests and fails when filtered line coverage drops
+# below the ratchet defined in scripts/coverage.sh.
+bash scripts/coverage.sh
+log_success "All automated tests passed and coverage meets the threshold."
+
+# ------------------------------------------------------------------------------
+log_step "8" "Running platform-sensitive golden tests..."
+# ------------------------------------------------------------------------------
+if [[ "$(uname -s)" == "Darwin" ]]; then
+    flutter test --tags=golden
+    log_success "Golden tests passed."
+else
+    log_info "Skipping golden tests on non-macOS; run 'flutter test --tags=golden' on macOS."
+fi
+
+# ------------------------------------------------------------------------------
+log_step "9" "Checking Android build integrity (Debug APK)..."
 # ------------------------------------------------------------------------------
 flutter build apk --debug || { echo "❌ [FAIL] Android build failed."; exit 1; }
 log_success "Android build completed successfully. Debug APK generated at build/app/outputs/flutter-apk/app-debug.apk."
