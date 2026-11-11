@@ -1,8 +1,8 @@
-# 🚀 Flutter Local-First Blueprint — BLoC + GetIt + Injectable + Isar Clean Architecture (v1.4.0)
+# 🚀 Flutter Local-First Blueprint — BLoC + GetIt + Injectable + Isar Clean Architecture (v1.5.0)
 
-[![Release](https://img.shields.io/badge/Release-v1.4.0-blue.svg)](CHANGELOG.md)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Release](https://img.shields.io/badge/Release-v1.5.0-blue.svg)](CHANGELOG.md)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![State](https://img.shields.io/badge/State-BLoC_9.x-0553B1)](https://bloclibrary.dev)
 [![Database](https://img.shields.io/badge/Database-Isar_Community-00B4D8)](https://isar-community.dev)
 [![Routing](https://img.shields.io/badge/Routing-GoRouter-teal)](https://pub.dev/packages/go_router)
@@ -27,14 +27,17 @@ This Blueprint is built on a different conviction: **maximal architectural contr
 This application serves as a full-fledged testing ground for the implemented patterns. It includes:
 - **Full CRUD** for tasks (Todo).
 - **Todo List**: A reactive list with checkboxes and Swipe-to-delete functionality.
-- **Todo Detail Screen**: A standalone view routed declaratively via GoRouter (`/todo/:id`), reactively synced with `TodoBloc` and supporting instant completion toggling and deletion with automatic route pop.
-- **Settings Module**: Implementation of a global configuration layer (`ThemeMode`) backed by an Isar database singleton collection (`id=0`), reactively bound to the root `MaterialApp` via a `BLoC`.
-- **Testability**: A comprehensive suite of unit tests (BLoC) and UI tests (Widget Tests).
+- **Todo Detail Screen**: A standalone view routed declaratively via GoRouter (`/todos/:id`) using named `AppRoute` definitions, reactively synced with `TodoBloc` and supporting instant completion toggling and deletion with automatic route pop.
+- **Settings Module**: Global configuration (`ThemeMode` and notifications) backed by an Isar database singleton collection (`id=0`), reactively bound to the root `MaterialApp` via BLoCs, plus in-app Open Source Licenses and Privacy Policy screens.
+- **Declarative Routing & Localized Errors**: `createAppRouter()` builds named nested routes (`/`, `/todos/:id`, `/settings`, `/settings/licenses`, `/settings/privacy-policy`) with a localized `pageNotFound` error screen.
+- **Core Resilience & Security**: On-device rotating crash log (`crash_log.txt`, 1 MB) with file-path redaction, `FieldCipher` with HKDF-SHA256 key separation and constant-time MAC verification, `CancellationToken`, testable `PlatformDetector`, Isar auto-compaction with corrupted-database backup/recovery, and an Isar schema-evolution guard test.
+- **Architecture & Quality Gates**: `scripts/check_boundaries.sh` enforces Clean Architecture layer/feature import direction and semantic color tokens; `scripts/coverage.sh` enforces an 85% filtered line coverage floor while excluding generated files.
+- **Testability**: A comprehensive suite of unit tests (BLoC), widget tests, router tests, core utility tests, schema evolution tests, and golden tests.
 - **Visual Regression (Screenshot Testing)**: Implementation of Golden Tests to ensure pixel-perfect stability across the app UI.
 
 ## 🛠 Tech Stack
 
-- **Framework**: [Flutter](https://flutter.dev/)
+- **Framework**: [Flutter 3.50+](https://flutter.dev/) with `material_ui` / `cupertino_ui` widget packages
 - **State Management**: [BLoC](https://bloclibrary.dev/) & [HydratedBloc](https://pub.dev/packages/hydrated_bloc) (persisting UI preferences)
 - **Routing**: [GoRouter](https://pub.dev/packages/go_router) (declarative routing)
 - **Dependency Injection & Service Locator**: [GetIt](https://pub.dev/packages/get_it) & [Injectable](https://pub.dev/packages/injectable) (powered by `build_runner` code generation)
@@ -85,32 +88,37 @@ The project is thematically divided by features. Each feature contains three ind
 ```text
 lib/
 ├── main.dart                    # Entry point (HydratedStorage + DI init + runApp)
-├── app.dart                     # MaterialApp.router + MultiBlocProvider
+├── app.dart                     # MaterialApp.router + MultiBlocProvider + typography clamp
 ├── core/
 │   ├── config/                  # AppConfig & AppEnvironment (APP_ENV)
-│   ├── database/                # Isar database module (@module, @preResolve)
+│   ├── database/                # Isar database module (@module, @preResolve, recovery)
 │   ├── di/                      # Dependency injection setup (GetIt + Injectable)
-│   ├── errors/                  # Failure sealed hierarchy
-│   ├── presentation/            # Reusable core widgets & AppTheme
-│   └── router/                  # Central GoRouter configuration
-└── features/
-    ├── todos/
-    │   ├── domain/              # 1. DOMAIN LAYER (Pure Dart)
-    │   │   ├── entities/        # -> todo.dart
-    │   │   ├── repositories/    # -> todo_repository.dart (interface)
-    │   │   └── use_cases/       # -> watch_todos, add_todo, toggle_todo, delete_todo, restore_todo
-    │   ├── data/                # 2. DATA LAYER (Isar & external data)
-    │   │   ├── models/          # -> todo_model.dart (Isar @collection)
-    │   │   ├── mappers/         # -> todo_mapper.dart
-    │   │   └── repositories/    # -> todo_repository_impl.dart
-    │       ├── bloc/            # -> todo_bloc.dart, todo_event.dart, todo_state.dart
-    │       ├── screens/         # -> todo_screen.dart, todo_screen_detail.dart
-    │       ├── shared/          # -> format.dart
-    │       └── widgets/         # -> add_todo_fab.dart, todo_list_item.dart
-    └── settings/
-        ├── domain/              # -> user_preferences.dart, repositories, use_cases
-        ├── data/                # -> Isar singleton model (id=0), mapper, repository
-        └── presentation/        # -> bloc/settings_bloc.dart, screens/settings_screen.dart
+│   ├── errors/                  # Failure sealed hierarchy & record Result aliases
+│   ├── presentation/            # Adaptive scaffold, shared screens/widgets, utilities
+│   │   └── theme/               # AppTheme, AppFeedbackTheme, AppLayoutTokens
+│   ├── router/                  # GoRouter setup (app_router.dart) & AppRoute enum (app_routes.dart)
+│   └── utils/                   # AppLogger, AppCrashReporter, FieldCipher, CancellationToken, PlatformDetector
+├── features/
+│   ├── todos/
+│   │   ├── domain/              # Pure Dart entities, repository interface, use cases
+│   │   ├── data/                # Isar model, sync mapper, repository implementation
+│   │   └── presentation/        # TodoBloc, screens, widgets
+│   └── settings/
+│       ├── domain/              # UserPreferences entity, repository interface, use cases
+│       ├── data/                # Isar singleton model, mapper, repository implementation
+│       └── presentation/        # SettingsBloc, AppThemeBloc, screens, dialogs & settings widgets
+├── l10n/                        # ARB catalogs (EN/PL) + appLocalizationsDelegates
+└── ...
+test/
+├── core/                        # Router, theme, utils, database schema guard & shared widgets
+├── features/                    # BLoC, repository, mapper, use case, screen & widget tests
+└── helpers/                     # Fake repositories, pump_app.dart, hydrated storage mocks
+scripts/
+├── before_push.sh               # Full verification pipeline
+├── check_boundaries.sh          # Layer/feature boundary & color-token guard
+├── coverage.sh                  # Filtered LCOV coverage gate (85%)
+├── install_git_hooks.sh         # Optional local pre-commit / pre-push hooks
+└── screenshots/                 # Automated store screenshot runners
 ```
 
 ---
@@ -226,6 +234,9 @@ The `injectable` library works alongside `isar_community_generator` under a shar
 # Install dependencies
 flutter pub get
 
+# Generate localization classes from ARB catalogs
+flutter gen-l10n
+
 # Generate files (.g.dart for Injectable DI graph, Isar schemas)
 dart run build_runner build --delete-conflicting-outputs
 
@@ -237,22 +248,39 @@ dart run flutter_launcher_icons
 
 # Generate Native Splash Screen
 dart run flutter_native_splash:create
+
+# Optional: install local pre-commit / pre-push hooks
+bash scripts/install_git_hooks.sh
 ```
 
 ## 🧪 Verification
 
-All core concepts are covered by comprehensive tests that verify behavior during asynchronous operations and BLoC's lifecycle.
+All core concepts are covered by unit, widget, router, schema-evolution, and golden tests that verify asynchronous behavior, BLoC lifecycle, and navigation.
 
 ```bash
-# Linter (Code Analysis)
+# Linter (code analysis)
 flutter analyze
 
-# Run the full test suite
-flutter test
+# Architecture boundaries & raw-color-token guard
+bash scripts/check_boundaries.sh
+
+# Tests with coverage and 85% filtered coverage gate
+bash scripts/coverage.sh
+
+# Golden regression tests (macOS only)
+flutter test --tags=golden
+
+# Full pre-push pipeline: pub get, gen-l10n, build_runner, format,
+# analyze, boundary check, coverage gate, golden tests, debug APK
+bash scripts/before_push.sh
 ```
 
 - **BLoC Tests (Unit)**: Validate loading / success / failure states, intercept event handling, confirm stream subscription cancellation, and verify direct reactive I/O operations. Powered by `bloc_test` and `mocktail`.
-- **Widget Tests (UI)**: Dedicated, simulated resources using `async*` events are injected into the widgets to faithfully replicate the database's delay cycle (fixing potential `pumpAndSettle` pitfalls).
+- **Widget Tests (UI)**: Dedicated, simulated resources using `async*` events are injected into the widgets to faithfully replicate the database's delay cycle (fixing potential `pumpAndSettle` pitfalls). Shared helpers live in `test/helpers/pump_app.dart`.
+- **Router & Core Tests**: Cover `AppRoute` definitions, named navigation, the localized 404 screen, theme tokens, snackbars, crash-log path redaction, HKDF-based `FieldCipher`, and the frozen Isar schema IDs.
+- **Coverage Gate**: `scripts/coverage.sh` filters generated `*.g.dart` and `app_localizations*.dart` files from LCOV and fails when filtered line coverage drops below `COVERAGE_MIN` (default `85%`).
+- **CI**: GitHub Actions runs the same formatting, analysis, boundary, coverage, and debug APK build gates; Dependabot keeps pub, GitHub Actions, and Gradle dependencies up to date.
+
 ## 📋 New Project Setup & Renaming Checklist
 
 When using this template for a new application:
@@ -260,6 +288,7 @@ When using this template for a new application:
 1. **Rename the package**:
    - `pubspec.yaml`: update `name:` and `description:`
    - Search & replace `flutter_bloc_boilerplate` imports across `lib/` and `test/`
+   - Update the `package:flutter_bloc_boilerplate/` prefix in `scripts/check_boundaries.sh`
 2. **Configure Application IDs**:
    - Android (`android/app/build.gradle.kts`): update `namespace` and `applicationId`
    - iOS (`ios/Runner.xcodeproj/project.pbxproj`): update `PRODUCT_BUNDLE_IDENTIFIER` for Release, Debug, Profile
@@ -310,7 +339,8 @@ Follow this canonical 5-step workflow to implement any new feature while preserv
 - **UI Screen & Widgets**: Pure presentation widgets listening to states via `BlocBuilder` / `BlocConsumer`.
 
 ### 4. Routing & Dependency Injection
-- Register route in `lib/core/router/app_router.dart` using `GoRoute`.
+- Add the route constant to `AppRoute` in `lib/core/router/app_routes.dart` and register the nested `GoRoute` in `lib/core/router/app_router.dart`.
+- Navigate using `context.goNamed` / `context.pushNamed` with `AppRoute.<name>.name`.
 - Provide the BLoC to the route using `BlocProvider(create: (_) => GetIt.instance<ItemBloc>()..add(const WatchItems()))`.
 
 ### 5. Regenerate & Verify
@@ -328,12 +358,14 @@ dart run build_runner build --delete-conflicting-outputs
 - [x] GetIt & Injectable compile-time dependency injection
 - [x] Isar Community database integration with reactive streams
 - [x] Strict I/O Isolation Pattern via Synchronous Mappers
-- [x] Comprehensive Test Suite (Unit, Widget, and Golden Tests)
+- [x] Comprehensive Test Suite (Unit, Widget, Router, Schema & Golden Tests)
 - [x] Production-ready GitHub Actions CI/CD Pipeline
 - [x] Multi-language Localization (intl & l10n architectural blueprint)
- - [ ] Reference Network Sync Module (Edge-to-Cloud sync draft)
- - [ ] CLI Feature Template Generator for faster scaffolding
+- [x] Architecture Boundary Check, Filtered Coverage Gate & Dependabot Maintenance
+- [x] Core Resilience Primitives (Crash-Log Path Redaction, HKDF Key Separation, Isar Schema Guard)
+- [ ] Reference Network Sync Module (Edge-to-Cloud sync draft)
+- [ ] CLI Feature Template Generator for faster scaffolding
 
- ## 📝 Changelog
+## 📝 Changelog
 
- See [CHANGELOG.md](CHANGELOG.md) for release history. Current version: **v1.2.0** — [Release notes](CHANGELOG.md#120---2026-09-09).
+See [CHANGELOG.md](CHANGELOG.md) for release history. Current version: **v1.5.0** — [Release notes](CHANGELOG.md#150---2026-12-16).
