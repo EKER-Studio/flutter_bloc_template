@@ -8,6 +8,7 @@ import '../../../../core/presentation/extensions/failure_ui_extension.dart';
 import '../../../../core/presentation/utils/app_snackbar.dart';
 import '../../../../core/presentation/widgets/app_error_view.dart';
 import '../../../../core/presentation/widgets/app_loading_indicator.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/crash_reporter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/user_preferences.dart';
@@ -111,12 +112,12 @@ class SettingsScreen extends StatelessWidget {
               CustomSettingsTile(
                 icon: Icons.policy_outlined,
                 title: l10n.privacyPolicy,
-                onTap: () => context.go('/settings/privacy-policy'),
+                onTap: () => context.goNamed(AppRoute.privacyPolicy.name),
               ),
               CustomSettingsTile(
                 icon: Icons.code_rounded,
                 title: l10n.licenses,
-                onTap: () => context.go('/settings/licenses'),
+                onTap: () => context.goNamed(AppRoute.licenses.name),
               ),
               CustomSettingsTile(
                 icon: Icons.star_outline_rounded,
@@ -159,7 +160,7 @@ class SettingsScreen extends StatelessWidget {
         }
       }
     } catch (error, stack) {
-      AppCrashReporter.recordError(
+      await AppCrashReporter.recordError(
         error,
         stack,
         reason: 'Failed to launch app store review URL',

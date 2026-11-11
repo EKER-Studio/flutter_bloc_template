@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:flutter_bloc_boilerplate/core/errors/failure.dart';
+import 'package:flutter_bloc_boilerplate/core/router/app_routes.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_event.dart';
@@ -55,11 +56,13 @@ void main() {
       initialLocation: '/',
       routes: [
         GoRoute(
-          path: '/',
+          path: AppRoute.todos.path,
+          name: AppRoute.todos.name,
           builder: (context, state) => const TodoScreen(),
           routes: [
             GoRoute(
-              path: 'settings',
+              path: AppRoute.settings.path,
+              name: AppRoute.settings.name,
               builder: (context, state) => const SettingsScreen(),
             ),
           ],

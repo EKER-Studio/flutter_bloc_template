@@ -90,5 +90,15 @@
   "couldNotOpenStore": "Could not open app store",
   "@couldNotOpenStore": {
     "description": "Error message when opening app store fails"
+  },
+  "pageNotFound": "Page not found: {uri}",
+  "@pageNotFound": {
+    "description": "Error message displayed for unrecognized routes",
+    "placeholders": {
+      "uri": {
+        "type": "String",
+        "example": "/unknown"
+      }
+    }
   }
 }

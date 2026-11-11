@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/router/app_routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/todo.dart';
 import '../shared/format.dart';
@@ -40,7 +41,10 @@ class TodoListItem extends StatelessWidget {
       ),
       onDismissed: (_) => onDelete(),
       child: ListTile(
-        onTap: () => context.push('/todo/${todo.id}'),
+        onTap: () => context.pushNamed(
+          AppRoute.todoDetail.name,
+          pathParameters: {'id': todo.id.toString()},
+        ),
         leading: Semantics(
           label: todo.isCompleted
               ? l10n.markAsNotDone(todo.title)

@@ -6,6 +6,7 @@ import '../../../../core/presentation/extensions/failure_ui_extension.dart';
 import '../../../../core/presentation/widgets/app_empty_view.dart';
 import '../../../../core/presentation/widgets/app_error_view.dart';
 import '../../../../core/presentation/widgets/app_loading_indicator.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/todo.dart';
 import '../bloc/todo_bloc.dart';
@@ -73,7 +74,7 @@ class TodoScreen extends StatelessWidget {
             tooltip: l10n.settings,
             icon: const Icon(Icons.settings_outlined),
             onPressed: () {
-              context.push('/settings');
+              context.pushNamed(AppRoute.settings.name);
             },
           ),
         ],
