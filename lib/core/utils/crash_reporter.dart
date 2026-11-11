@@ -7,6 +7,20 @@ import 'package:path_provider/path_provider.dart';
 
 import 'crash_log.dart';
 
+/// Token used in place of redacted file-system paths in diagnostic logs.
+const String redactedPathToken = '[REDACTED_PATH]';
+
+final RegExp _unixPath = RegExp(r'(^|[\s(])((?:file://)?(?:~|/)[^\s()<>]+)');
+final RegExp _windowsPath = RegExp(r'(^|[\s(])([A-Za-z]:[\\/][^\s()<>]+)');
+
+/// Returns [input] with absolute Unix, home, `file://`, and Windows paths
+/// replaced by [redactedPathToken].
+String redactPaths(String input) {
+  return input
+      .replaceAllMapped(_unixPath, (m) => '${m[1]}$redactedPathToken')
+      .replaceAllMapped(_windowsPath, (m) => '${m[1]}$redactedPathToken');
+}
+
 /// Centralized crash reporting and diagnostic exception logging utility.
 ///
 /// Dispatches errors to structured logs and appends entries to the on-device
@@ -54,9 +68,13 @@ class AppCrashReporter {
     try {
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/$crashLogFileName');
-      final reasonStr = reason != null ? ' [Reason: $reason]' : '';
+      final reasonStr = reason != null
+          ? ' [Reason: ${redactPaths(reason.toString())}]'
+          : '';
       final entry =
-          '${DateTime.now().toIso8601String()}$reasonStr\n$error\n$stack\n\n';
+          '${DateTime.now().toIso8601String()}$reasonStr\n'
+          '${redactPaths(error.toString())}\n'
+          '${redactPaths(stack.toString())}\n\n';
 
       if (await file.exists() && await file.length() > _maxCrashLogBytes) {
         await _trimCrashLog(file);
