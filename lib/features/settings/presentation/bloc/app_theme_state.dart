@@ -1,4 +1,4 @@
-import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
+import '../../domain/entities/user_preferences.dart';
 
 /// Serializable state for [AppThemeBloc].
 class AppThemeState {

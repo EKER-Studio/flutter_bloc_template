@@ -24,6 +24,7 @@ import '../../features/settings/domain/use_cases/update_theme_mode_use_case.dart
     as _i1057;
 import '../../features/settings/domain/use_cases/watch_user_preferences_use_case.dart'
     as _i305;
+import '../../features/settings/presentation/bloc/app_theme_bloc.dart' as _i834;
 import '../../features/settings/presentation/bloc/settings_bloc.dart' as _i585;
 import '../../features/todos/data/repositories/todo_repository_impl.dart'
     as _i888;
@@ -39,7 +40,6 @@ import '../../features/todos/domain/use_cases/watch_todos_use_case.dart'
     as _i311;
 import '../../features/todos/presentation/bloc/todo_bloc.dart' as _i869;
 import '../database/database_module.dart' as _i215;
-import '../presentation/bloc/app_theme_bloc.dart' as _i464;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -59,9 +59,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i408.TodoRepository>(
       () => _i888.TodoRepositoryImpl(gh<_i214.Isar>()),
     );
-    gh.factory<_i464.AppThemeBloc>(
-      () => _i464.AppThemeBloc(gh<_i1060.UserPreferencesRepository>()),
-    );
     gh.factory<_i910.UpdateNotificationsEnabledUseCase>(
       () => _i910.UpdateNotificationsEnabledUseCase(
         gh<_i1060.UserPreferencesRepository>(),
@@ -75,6 +72,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i305.WatchUserPreferencesUseCase(
         gh<_i1060.UserPreferencesRepository>(),
       ),
+    );
+    gh.factory<_i834.AppThemeBloc>(
+      () => _i834.AppThemeBloc(gh<_i1060.UserPreferencesRepository>()),
     );
     gh.factory<_i760.AddTodoUseCase>(
       () => _i760.AddTodoUseCase(gh<_i408.TodoRepository>()),

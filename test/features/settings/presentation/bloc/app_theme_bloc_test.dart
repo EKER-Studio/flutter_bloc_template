@@ -4,13 +4,13 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_bloc_boilerplate/core/errors/failure.dart';
-import 'package:flutter_bloc_boilerplate/core/presentation/bloc/app_theme_bloc.dart';
-import 'package:flutter_bloc_boilerplate/core/presentation/bloc/app_theme_event.dart';
-import 'package:flutter_bloc_boilerplate/core/presentation/bloc/app_theme_state.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/domain/repositories/user_preferences_repository.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/app_theme_bloc.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/app_theme_event.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/app_theme_state.dart';
 
-import '../../../helpers/mock_hydrated_storage.dart';
+import '../../../../helpers/mock_hydrated_storage.dart';
 
 class _TestThemeRepository implements UserPreferencesRepository {
   _TestThemeRepository(this._themeModeStream);
@@ -103,6 +103,16 @@ void main() {
         final state = AppThemeState.fromJson({'mode': 999});
         expect(state.mode, UserThemeMode.system);
       });
+    });
+
+    test('value equality is based on the theme mode', () {
+      const first = AppThemeState(UserThemeMode.dark);
+      const second = AppThemeState(UserThemeMode.dark);
+      const different = AppThemeState(UserThemeMode.light);
+
+      expect(first, equals(second));
+      expect(first.hashCode, equals(second.hashCode));
+      expect(first, isNot(equals(different)));
     });
   });
 

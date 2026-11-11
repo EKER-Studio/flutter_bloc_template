@@ -1,4 +1,4 @@
-import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
+import '../../domain/entities/user_preferences.dart';
 
 /// Events that can be dispatched to [AppThemeBloc].
 sealed class AppThemeEvent {

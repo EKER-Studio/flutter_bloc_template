@@ -7,8 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter_bloc_boilerplate/core/presentation/bloc/app_theme_bloc.dart';
-import 'package:flutter_bloc_boilerplate/core/presentation/bloc/app_theme_event.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/app_theme_bloc.dart';
+import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/app_theme_event.dart';
 import 'package:flutter_bloc_boilerplate/core/presentation/theme/app_theme.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:flutter_bloc_boilerplate/features/settings/presentation/bloc/settings_event.dart';

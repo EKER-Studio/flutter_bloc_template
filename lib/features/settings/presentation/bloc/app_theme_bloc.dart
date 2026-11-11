@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import 'package:flutter_bloc_boilerplate/features/settings/domain/entities/user_preferences.dart';
-import 'package:flutter_bloc_boilerplate/features/settings/domain/repositories/user_preferences_repository.dart';
+import '../../domain/entities/user_preferences.dart';
+import '../../domain/repositories/user_preferences_repository.dart';
 
 import 'app_theme_event.dart';
 import 'app_theme_state.dart';

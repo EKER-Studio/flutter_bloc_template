@@ -2,12 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/presentation/bloc/app_theme_bloc.dart';
-import 'core/presentation/bloc/app_theme_event.dart';
-import 'core/presentation/bloc/app_theme_state.dart';
 import 'core/presentation/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'features/settings/domain/entities/user_preferences.dart';
+import 'features/settings/presentation/bloc/app_theme_bloc.dart';
+import 'features/settings/presentation/bloc/app_theme_event.dart';
+import 'features/settings/presentation/bloc/app_theme_state.dart';
 import 'features/settings/presentation/bloc/settings_bloc.dart';
 import 'features/settings/presentation/bloc/settings_event.dart';
 import 'features/todos/presentation/bloc/todo_bloc.dart';
