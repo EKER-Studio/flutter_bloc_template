@@ -11,11 +11,41 @@ abstract final class AppLayoutTokens {
   /// The standard content width constraint for compact phone viewports.
   static const double compactContentMaxWidth = 480.0;
 
+  /// Slightly wider single-column content width for forms/detail views on tablets.
+  static const double wideSingleColumnContentMaxWidth = 640.0;
+
   /// The standard content width constraint for single-column tablet viewports.
   static const double maxSingleColumnContentWidth = 520.0;
 
   /// The standard content width constraint for expanded multi-column tablet viewports.
   static const double expandedContentMaxWidth = 1200.0;
+
+  /// Standard width for a side filter or navigation rail on wide screens.
+  static const double filterRailWidth = 280.0;
+
+  /// Bottom clearance reserved for floating action buttons in scrollable lists.
+  static const double fabClearance = 88.0;
+
+  /// 4dp base spacing token.
+  static const double space4 = 4.0;
+
+  /// 8dp base spacing token.
+  static const double space8 = 8.0;
+
+  /// 12dp base spacing token.
+  static const double space12 = 12.0;
+
+  /// 16dp base spacing token.
+  static const double space16 = 16.0;
+
+  /// 20dp base spacing token.
+  static const double space20 = 20.0;
+
+  /// 24dp base spacing token.
+  static const double space24 = 24.0;
+
+  /// 32dp base spacing token.
+  static const double space32 = 32.0;
 }
 
 /// Convenience extensions on [BuildContext] for responsive layout queries.

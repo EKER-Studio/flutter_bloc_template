@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A centralized configuration class for Material 3 theme definitions for Balance (Serene Metric design system).
@@ -174,6 +175,14 @@ abstract final class AppTheme {
     colorScheme: lightColorScheme,
     scaffoldBackgroundColor: lightColorScheme.surface,
     textTheme: textTheme,
+    appBarTheme: AppBarTheme(
+      backgroundColor: lightColorScheme.surface,
+      foregroundColor: lightColorScheme.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+      systemOverlayStyle: SystemUiOverlayStyle.dark,
+    ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: lightColorScheme.surfaceContainerLow,
@@ -183,20 +192,20 @@ abstract final class AppTheme {
       style: FilledButton.styleFrom(
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 1,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -273,6 +282,14 @@ abstract final class AppTheme {
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkColorScheme.surface,
     textTheme: textTheme,
+    appBarTheme: AppBarTheme(
+      backgroundColor: darkColorScheme.surface,
+      foregroundColor: darkColorScheme.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: darkColorScheme.surfaceContainerLow,
@@ -282,20 +299,20 @@ abstract final class AppTheme {
       style: FilledButton.styleFrom(
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 1,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        minimumSize: const Size.fromHeight(48),
+        minimumSize: const Size(64, 48),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
