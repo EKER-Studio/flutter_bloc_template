@@ -35,7 +35,7 @@ dependencies:
     sdk: flutter
 
   flutter_bloc: ^9.1.2
-  hydrated_bloc: ^11.0.0
+  hydrated_bloc: ^11.0.2
   bloc_concurrency: ^0.3.1
   get_it: ^9.3.0
   injectable: ^3.0.0
@@ -47,9 +47,9 @@ dependencies:
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
   package_info_plus: ^10.2.1
-  url_launcher: ^6.3.2
+  url_launcher: ^6.3.3
   encrypt: ^5.0.3
-  crypto: ^3.0.7
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:
@@ -58,10 +58,10 @@ dev_dependencies:
     sdk: flutter
   mocktail: ^1.0.5
 
-  bloc_test: ^10.0.0
+  bloc_test: ^10.0.2
   flutter_lints: ^6.0.0
   build_runner: ^2.15.1
-  injectable_generator: ^3.0.2
+  injectable_generator: ^3.1.4
   isar_community_generator: ^3.4.1
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.8
