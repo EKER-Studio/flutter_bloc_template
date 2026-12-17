@@ -20,10 +20,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Java 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -35,7 +35,7 @@ jobs:
           flutter-version-file: .flutter-version
 
       - name: Cache Flutter dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
@@ -43,7 +43,7 @@ jobs:
             ${{ runner.os }}-pub-
 
       - name: Cache Gradle dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -57,7 +57,7 @@ jobs:
 
       - name: Cache Isar core binary
         id: cache-isar
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: libisar.so
           key: ${{ runner.os }}-isar-${{ hashFiles('**/pubspec.lock') }}
@@ -99,7 +99,7 @@ jobs:
         run: bash scripts/coverage.sh --no-run
 
       - name: Upload coverage artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lcov-coverage-report
