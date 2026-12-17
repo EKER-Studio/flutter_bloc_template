@@ -102,15 +102,29 @@ jobs:
           KEY_ALIAS: ${{ secrets['KEY_ALIAS'] }}
           KEY_PASSWORD: ${{ secrets['KEY_PASSWORD'] }}
         run: |
+          set -euo pipefail
+
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "No keystore configured — building unsigned package"
             exit 0
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
-          echo "storeFile=release.keystore" >> android/key.properties
-          echo "storePassword=$KEYSTORE_PASSWORD" >> android/key.properties
-          echo "keyAlias=$KEY_ALIAS" >> android/key.properties
-          echo "keyPassword=$KEY_PASSWORD" >> android/key.properties
+
+          for secret in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!secret}" ]; then
+              echo "::error::Missing required signing secret: $secret"
+              exit 1
+            fi
+          done
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          chmod 600 android/app/release.keystore
+
+          {
+            echo "storeFile=release.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } >> android/key.properties
 
       - name: Build APK (release)
         run: |
@@ -146,6 +160,43 @@ jobs:
           name: debug-symbols
           path: build/symbols/
           retention-days: 30
+
+  cleanup-artifacts:
+    needs: build-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      actions: write
+
+    steps:
+      - name: Keep only the 3 latest artifacts of each type
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          for artifact_name in release-apk release-aab debug-symbols; do
+            echo "Checking artifacts: $artifact_name"
+
+            mapfile -t artifact_ids < <(
+              gh api --paginate \
+                "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
+                --jq ".artifacts[] | select(.name == \"${artifact_name}\" and .expired == false) | [.created_at, .id] | @tsv" \
+                | sort -r -k1,1 \
+                | cut -f2
+            )
+
+            if (( ${#artifact_ids[@]} > 3 )); then
+              for artifact_id in "${artifact_ids[@]:3}"; do
+                echo "Deleting old artifact ID: $artifact_id"
+                gh api --method DELETE \
+                  "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
+              done
+            else
+              echo "Nothing to delete."
+            fi
+          done
 
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
