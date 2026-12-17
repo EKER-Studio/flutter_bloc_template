@@ -2,26 +2,29 @@
 
 ## Supported Versions
 
-Only the latest released version of the application receives security updates.
+Only the latest released version receives security updates.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| Latest  | :white_check_mark: |
+| Older   | :x: |
 
 ## Reporting a Vulnerability
 
-We take the security and privacy of our users very seriously.
+If you discover a security vulnerability, please report it privately using GitHub's **Report a vulnerability** feature in the Security tab.
 
-If you believe you have discovered a security vulnerability in this project, please do NOT create a public issue on GitHub. Instead, report it privately:
+Please do NOT disclose security vulnerabilities through public GitHub Issues.
 
-1. Send an email to **security@example.com** (or open a private security advisory on GitHub).
-2. Include a detailed description of the vulnerability, steps to reproduce, and potential impact.
-3. Allow up to 48 hours for an initial response from the development team.
-4. We will coordinate a fix and release before any public disclosure.
+Include a description of the vulnerability, steps to reproduce it, and its potential impact.
 
-## Security Architecture Highlights
+We will review reports and coordinate any necessary fixes before public disclosure.
 
-- **Local-First & Offline:** Application data remains strictly on the device unless explicitly exported or synchronized by the user.
-- **Hardware-Backed Protection:** Sensitive keychains and tokens utilize platform-native hardware security modules (Android Keystore / iOS Keychain).
-- **Privacy-First Telemetry:** Any telemetry or analytics must never include raw personal information, credentials, or sensitive user data.
+## Bug Reports
+
+For bugs, configuration problems, and other non-security issues, please use [GitHub Issues](https://github.com/EKER-Studio/flutter_bloc_template/issues).
+
+When reporting a bug, include:
+- A clear description of the problem.
+- Steps to reproduce it.
+- Expected and actual behavior.
+- Relevant logs, screenshots, or environment details.
