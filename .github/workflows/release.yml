@@ -209,13 +209,13 @@ jobs:
 
     steps:
       - name: Download APK artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-apk
           path: dist
 
       - name: Download AAB artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-aab
           path: dist
