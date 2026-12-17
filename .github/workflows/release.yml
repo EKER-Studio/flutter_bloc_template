@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-release:
@@ -81,8 +85,15 @@ jobs:
       - name: Static analysis
         run: flutter analyze
 
+      - name: Check architecture boundaries
+        run: bash scripts/check_boundaries.sh
+
       - name: Run unit and widget tests
         run: flutter test --coverage --exclude-tags "golden,screenshot"
+
+      - name: Check coverage threshold
+        if: always()
+        run: bash scripts/coverage.sh --no-run
 
       - name: Restore signing keystore (if configured)
         env:
@@ -118,29 +129,50 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: release-apk-${{ github.sha }}
+          name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v7
         with:
-          name: release-aab-${{ github.sha }}
+          name: release-aab
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
 
       - name: Upload debug symbols
         uses: actions/upload-artifact@v7
         with:
-          name: debug-symbols-${{ github.sha }}
+          name: debug-symbols
           path: build/symbols/
           retention-days: 30
 
-      - name: Create GitHub Release (on tag)
-        if: startsWith(github.ref, 'refs/tags/v')
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: release-apk
+          path: dist
+
+      - name: Download AAB artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: release-aab
+          path: dist
+
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
+            dist/app-release.apk
+            dist/app-release.aab
           generate_release_notes: true
