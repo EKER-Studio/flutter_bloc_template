@@ -34,6 +34,12 @@ for arg in "$@"; do
     esac
 done
 
+if ! awk -v minimum="$COVERAGE_MIN" \
+    'BEGIN { exit !(minimum ~ /^[0-9]+([.][0-9]+)?$/ && minimum >= 0 && minimum <= 100) }'; then
+    echo "COVERAGE_MIN must be a number between 0 and 100." >&2
+    exit 2
+fi
+
 if [[ "$RUN_TESTS" -eq 1 ]]; then
     echo "Running tests with coverage..."
     flutter test --coverage --exclude-tags "golden,screenshot"
@@ -41,11 +47,7 @@ fi
 
 LCOV_FILE="coverage/lcov.info"
 if [[ ! -f "$LCOV_FILE" ]]; then
-    if [[ "$RUN_TESTS" -eq 0 ]]; then
-        echo "No $LCOV_FILE found; skipping coverage check." >&2
-        exit 0
-    fi
-    echo "Missing $LCOV_FILE after the test run." >&2
+    echo "Missing $LCOV_FILE; cannot verify coverage." >&2
     exit 1
 fi
 

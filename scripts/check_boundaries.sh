@@ -159,6 +159,8 @@ while IFS= read -r file; do
 done < <(find lib/features -path '*/presentation/*' -name '*.dart' -type f)
 
 # Raw colors belong in the semantic theme tokens, not in UI code.
+# The pattern requires a non-word character (or start of line) before "Colors"
+# so legitimate AppColors.* token references are not flagged.
 while IFS= read -r file; do
     case "$file" in
         *.g.dart|*.config.dart) continue ;;
@@ -166,7 +168,7 @@ while IFS= read -r file; do
 
     while IFS= read -r match; do
         report_violation "raw color outside the theme token layer: $file:$match"
-    done < <(grep -nE 'Color\(0x|Colors\.[A-Za-z]+' "$file" | grep -v 'Colors\.transparent' || true)
+    done < <(grep -nE 'Color\(0x|(^|[^[:alnum:]_])Colors\.[A-Za-z]+' "$file" | grep -v 'Colors\.transparent' || true)
 done < <(find lib -path '*/presentation/*' -name '*.dart' -type f ! -path 'lib/core/presentation/theme/*')
 
 if [ "$VIOLATIONS" -gt 0 ]; then
